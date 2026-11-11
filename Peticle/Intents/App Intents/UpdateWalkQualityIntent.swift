@@ -7,13 +7,14 @@
 
 import AppIntents
 
+@AppIntent(.tool)
 struct UpdateWalkQualityIntent: AppIntent {
     static var title: LocalizedStringResource = LocalizedStringResource("Update Walk Quality")
     static var description = IntentDescription(
         "Rate, update or change how an existing walk went (its quality), for today's or yesterday's walk. Doesn't create a walk."
     )
 
-    @Parameter(title: "Walk")
+    @Parameter(title: "Walk", description: "The recorded walk to rate. Leave empty to pick it by day.")
     var dogWalkEntryEntity: DogWalkEntryEntity?
 
     /// A real date (date only, no time): any day in Shortcuts, and Siri AI

@@ -97,14 +97,15 @@ private struct WalkCard: View {
 /// Rates many walks at once. `EntityCollection` only carries the walks'
 /// identifiers: with `[DogWalkEntryEntity]`, the system would load every
 /// walk before `perform()` even runs.
+@AppIntent(.tool)
 struct RateWalksIntent: AppIntent {
     static var title: LocalizedStringResource = "Rate Several Walks"
     static var description = IntentDescription("Give the same quality to several walks at once, e.g. the ones found by Find Dog Walks.")
 
-    @Parameter(title: "Walks")
+    @Parameter(title: "Walks", description: "The walks to rate, all with the same quality")
     var walks: EntityCollection<DogWalkEntryEntity>
 
-    @Parameter(title: "Walk Quality")
+    @Parameter(title: "Walk Quality", description: "The quality to give to every selected walk")
     var walkQuality: WalkQuality
 
     static var parameterSummary: some ParameterSummary {

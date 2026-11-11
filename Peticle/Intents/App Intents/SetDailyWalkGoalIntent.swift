@@ -9,6 +9,7 @@ import AppIntents
 
 /// SetValueIntent: Allows the user to set a persistent daily walk goal via Siri or Shortcuts.
 /// The stored value becomes the default goal when starting a new walk with StartDogWalkIntent.
+@AppIntent(.tool)
 struct SetDailyWalkGoalIntent: SetValueIntent {
     static var title: LocalizedStringResource = "Set Daily Walk Goal"
     static var description = IntentDescription(

@@ -7,6 +7,7 @@
 
 import AppIntents
 
+@AppIntent(.tool)
 struct CheckDailyGoalIntent: AppIntent {
     static var title: LocalizedStringResource = "Check Daily Walk Goal"
     static var description = IntentDescription(

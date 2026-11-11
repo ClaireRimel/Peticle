@@ -8,6 +8,7 @@
 import AppIntents
 import SwiftUI
 
+@AppIntent(.tool)
 struct SeeLatestActivityIntent: AppIntent {
     static var title: LocalizedStringResource = "Show the last activity"
     static var description = IntentDescription("Display the last walk, or the last walk of a given day")

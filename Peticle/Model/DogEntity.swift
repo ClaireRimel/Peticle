@@ -49,12 +49,15 @@ struct DogEntity: IndexedEntity, Identifiable {
 
     let id: UUID
 
-    @Property(indexingKey: \.addedDate)
+    @Property(title: "Added on", description: "When the dog was added to the app", indexingKey: \.addedDate)
     var addedDate: Date
 
-    @Property var name: String
-    @Property(title: "Breed") var breed: Breed?
-    @Property(title: "Description") var dogDescription: String?
+    @Property(title: "Name", description: "The dog's name, e.g. Alfie")
+    var name: String
+    @Property(title: "Breed", description: "The dog's breed")
+    var breed: Breed?
+    @Property(title: "Description", description: "A free text about the dog: character, habits, what it loves")
+    var dogDescription: String?
     var imageData: Data?
 
     init(_ dog: Dog) {

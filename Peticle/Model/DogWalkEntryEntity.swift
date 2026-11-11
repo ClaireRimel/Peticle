@@ -27,6 +27,7 @@ struct DogWalkEntryEntity: IndexedEntity, Identifiable, TimelineEntry {
     
     @Property(
         title: LocalizedStringResource("Date of the walk"),
+        description: "When the walk started",
         indexingKey: \.addedDate
     )
     var date: Date
@@ -37,12 +38,12 @@ struct DogWalkEntryEntity: IndexedEntity, Identifiable, TimelineEntry {
     )
     var durationInMinutes: Int
 
-    @Property(title: "Walk Quality")
+    @Property(title: "Walk Quality", description: "How the walk went: bad, ok, good or wonderful")
     var walkQuality: WalkQuality?
 
     // MARK: - Computed Properties for Spotlight
 
-    @ComputedProperty(title: "Time Ago")
+    @ComputedProperty(title: "Time Ago", description: "How long ago the walk happened, e.g. 2 hours ago")
     var timeAgo: String {
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .full

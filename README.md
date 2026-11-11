@@ -8,11 +8,11 @@
 
 ## App Intents Showcase
 
-### Intents (24 total)
+### Intents
 
 | Intent | Type | Description |
 |--------|------|-------------|
-| `StartDogWalkIntent` | `LiveActivityIntent` | Start a walk with a goal time, launches a Live Activity |
+| `StartDogWalkIntent` | `LiveActivityIntent` + `@AppIntent(.tool)` | Start a walk with an optional goal (daily goal otherwise), launches a Live Activity |
 | `StopDogWalkIntent` | `LiveActivityIntent` | Stop the current walk, save progress |
 | `AddWalkIntent` | `AppIntent` + `PredictableIntent` | Log a walk with duration and quality, with system prediction |
 | `AddDogIntent` | `AppIntent` | Add a new dog to the collection |
@@ -22,10 +22,8 @@
 | `UpdateWalkQualityIntent` | `AppIntent` | Update quality with date selection and disambiguation |
 | `EditDurationIntent` | `AppIntent` | Edit walk duration |
 | `EditWalkQualityIntent` | `AppIntent` | Edit walk quality rating |
-| `EditDurationThenQualityIntent` | `AppIntent` | Compound: edit both duration and quality |
 | `WalksTodayCountIntent` | `AppIntent` | Returns today's walk count |
 | `GetLastActivityIntent` | `AppIntent` | Returns the most recent walk entry |
-| `AddWalkQualityLatestActivityIntent` | `AppIntent` | Quick quality update for latest walk |
 | `WalkingRecommendationIntent` | `AppIntent` + `ProgressReportingIntent` | Multi-step walk analysis with progress bar |
 | `SearchWalksIntent` | `ShowInAppSearchResultsIntent` + `@AppIntent(schema: .system.search)` | Open app with search results via Apple Intelligence (no predefined phrases) |
 | `TakeDogPhotoIntent` | `CameraCaptureIntent` | Camera quick action to capture dog photo |
@@ -59,6 +57,19 @@
 | `DateSelection` | `.today`, `.yesterday` |
 
 ---
+
+## Siri AI Developer Preview (iOS 27.3)
+
+Peticle has no matching App Schema domain (there is no `.dog`), so its actions reach Siri AI as **tools**.
+
+- **Tool intents**: `@AppIntent(.tool)` on the key actions (start/stop a walk, log, rate, edit, delete, find walks, daily goal, add/remove a dog). Every tool and parameter has a `description` Siri reads to pick and fill it.
+- **One action, one intent**: duplicates were removed so Siri doesn't hesitate between two similar intents (`StartDogWalkWithDailyGoalIntent`, `StopAndRateWalkIntent`, `EditDurationThenQualityIntent`, `AddWalkQualityLatestActivityIntent`).
+- **Entity descriptions**: every `@Property` of `DogEntity` and `DogWalkEntryEntity` has a `description`.
+- **Generable entity**: `WalkFilter` (`@AppEntity(.generable)`, `TransientAppEntity`) is filled by Siri from the request, for `FindWalksIntent`.
+- **Transferable**: `DogWalkEntryEntity` exports a text, so a walk can be sent to another app.
+- **App Skills**: `Peticle/Skills.skillsbundle` with `walk-session`, `daily-check-in` and `review-walks`.
+
+Testable only on a device that supports Siri AI, with a development build or internal TestFlight.
 
 ## Live Activity & Dynamic Island
 

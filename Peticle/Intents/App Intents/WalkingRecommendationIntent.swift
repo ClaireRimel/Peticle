@@ -10,6 +10,7 @@ import Foundation
 
 /// ProgressReportingIntent: Reports progress to the system during multi-step walk analysis.
 /// The Shortcuts app displays a progress bar as each analysis step completes.
+@AppIntent(.tool)
 struct WalkingRecommendationIntent: AppIntent, ProgressReportingIntent {
     static var title: LocalizedStringResource = "Should I walk my dog today based on our history?"
     static var description = IntentDescription(

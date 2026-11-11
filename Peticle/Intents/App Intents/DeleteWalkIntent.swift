@@ -7,6 +7,7 @@
 
 import AppIntents
 
+@AppIntent(.tool)
 struct DeleteWalkIntent: DeleteIntent {
     static var title: LocalizedStringResource = "Delete walk"
     static var description = IntentDescription("Remove a previously recorded walk.")

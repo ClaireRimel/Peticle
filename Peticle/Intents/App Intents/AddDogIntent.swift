@@ -8,6 +8,7 @@
 import AppIntents
 import CoreSpotlight
 
+@AppIntent(.tool)
 struct AddDogIntent: AppIntent {
     static var title: LocalizedStringResource = "Add a Dog"
     static var description = IntentDescription("Add a new dog, with its breed.")
@@ -43,6 +44,7 @@ struct AddDogIntent: AppIntent {
     }
 }
 
+@AppIntent(.tool)
 struct RemoveDogIntent: DeleteIntent {
     static var title: LocalizedStringResource = "Remove dog"
     static var description = IntentDescription("Remove a dog from your pet collection.")

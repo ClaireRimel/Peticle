@@ -11,6 +11,7 @@ import CoreSpotlight
 
 /// PredictableIntent: Enables the system to proactively suggest this intent based on usage patterns.
 /// After each walk is donated, the system learns when the user typically walks and suggests it at the right time.
+@AppIntent(.tool)
 struct AddWalkIntent: AppIntent, PredictableIntent {
     static var title: LocalizedStringResource = "Log a Quick Dog Walk"
     // Siri reads titles and descriptions to pick an intent: say clearly that

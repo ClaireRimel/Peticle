@@ -7,6 +7,7 @@
 
 import AppIntents
 
+@AppIntent(.tool)
 struct EditDurationIntent: AppIntent {
     static var title: LocalizedStringResource = "Edit Walk Duration"
     static var description = IntentDescription("Edit the duration of an existing dog walk entry.")

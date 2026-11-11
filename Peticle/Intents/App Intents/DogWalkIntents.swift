@@ -34,7 +34,7 @@ struct CreateNewDogWalkIntent: AppIntent, DeprecatedAppIntent {
 
 struct WalksTodayCountIntent: AppIntent {
     static var title: LocalizedStringResource = "How many walks have you done today?"
-    static var description = IntentDescription("Return the number of walks completed today")
+    static var description = IntentDescription("Return the number of walks completed today, as a number for Shortcuts. To know if the daily goal is reached, use Check Daily Walk Goal.")
     
     @MainActor
     func perform() async throws -> some ReturnsValue<Int> {
