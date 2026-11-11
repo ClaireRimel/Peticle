@@ -66,7 +66,7 @@ struct FindWalksIntent: AppIntent {
     @MainActor
     func perform() async throws -> some ReturnsValue<[DogWalkEntryEntity]> & ProvidesDialog {
         let walks = try await DataModelHelper.allDogWalkEntries()
-            .filter(filter.matches)
+            .filter { self.filter.matches($0) }
             .sorted { $0.entryDate > $1.entryDate }
             .map(\.entity)
 
