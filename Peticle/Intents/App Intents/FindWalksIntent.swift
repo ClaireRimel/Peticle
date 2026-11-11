@@ -8,6 +8,7 @@
 import AppIntents
 import CoreTransferable
 import Foundation
+import SwiftUI
 
 /// Siri AI: a generable, transient entity. It doesn't exist in the database:
 /// it describes a request. Siri fills it straight from what the person says
@@ -76,6 +77,51 @@ struct FindWalksIntent: AppIntent {
         default: "I found \(walks.count) walks."
         }
         return .result(value: walks, dialog: dialog)
+    }
+}
+
+// MARK: - Card snippet
+
+/// Siri AI: each walk Siri shows becomes a card instead of a plain
+/// "I found 3 walks". Rendered ahead of time into a static archive,
+/// so the view only reads the entity's stored values.
+extension DogWalkEntryEntity: SnippetRepresentableEntity {
+    static var snippet: some EntitySnippetContent<DogWalkEntryEntity> {
+        CardSnippet(supportedFamilies: [.standard]) { walk, _ in
+            WalkCardView(walk: walk)
+        }
+    }
+}
+
+private struct WalkCardView: View {
+    let walk: DogWalkEntryEntity
+
+    private var quality: WalkQuality { walk.walkQuality ?? .ok }
+
+    var body: some View {
+        HStack(spacing: PeticleTheme.Spacing.lg) {
+            Image(quality.imageAssetName)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 56, height: 56)
+                .clipShape(Circle())
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: PeticleTheme.Spacing.xs) {
+                Text(walk.date.formatted(date: .abbreviated, time: .shortened))
+                    .font(.headline)
+                Label("\(walk.durationInMinutes) min", systemImage: "clock")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text(quality.label)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.peticleBrand)
+            }
+
+            Spacer(minLength: 0)
+        }
+        .padding()
+        .accessibilityElement(children: .combine)
     }
 }
 
