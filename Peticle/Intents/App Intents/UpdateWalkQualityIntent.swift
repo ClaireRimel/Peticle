@@ -27,11 +27,6 @@ struct UpdateWalkQualityIntent: AppIntent {
 
     init() {}
 
-    /// Rates a known walk, e.g. the one StopAndRateWalkIntent just saved.
-    init(walk: DogWalkEntryEntity) {
-        self.dogWalkEntryEntity = walk
-    }
-
     @MainActor
     func perform() async throws -> some ProvidesDialog {
         if let day {

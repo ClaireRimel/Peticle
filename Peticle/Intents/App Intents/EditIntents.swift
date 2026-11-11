@@ -30,32 +30,6 @@ struct EditDurationIntent: AppIntent {
     }
 }
 
-struct EditDurationThenQualityIntent: AppIntent {
-    static var title: LocalizedStringResource = "Edit walk duration then the quality"
-    static var description = IntentDescription("Edit the duration then the quality of an existing dog walk entry.")
-    /// Overlaps UpdateWalkQualityIntent and asks for a duration: hidden so
-    /// Siri doesn't pick it for "update walk quality".
-    static let isDiscoverable = false
-
-    @Parameter(title: "Walk", description: "The specific walk entry to update")
-    var walkEntity: DogWalkEntryEntity
-
-    @Parameter(title: "Duration (in minutes)", description: "The updated duration of the walk")
-    var duration: Int
-
-    @Parameter(title: LocalizedStringResource("Walk Quality", comment: "The updated quality of the walk"), description: "The quality rating for how the walk went")
-    var walkQuality: WalkQuality
-
-    @MainActor
-    func perform() async throws -> some ProvidesDialog {
-        let _ = try await DataModelHelper.modify(entryWalk: DogWalkEntry(dogWalkID: walkEntity.id,
-                                                                         durationInMinutes: duration,
-                                                                         walkQuality: walkQuality))
-
-        return .result(dialog: "Walk duration and quality updated successfully")
-    }
-}
-
 /// Control intent behind the quality buttons of the latest walk snippet.
 /// It only does the mutation and returns: the system then re-runs
 /// `LatestWalkSnippetIntent` and redraws the card in place.

@@ -79,7 +79,7 @@ struct QuickActionsWidgetView: View {
                 }
                 .quickActionButtonStyle()
             } else {
-                Button(intent: StartDogWalkWithDailyGoalIntent()) {
+                Button(intent: StartDogWalkIntent()) {
                     ActionLabel(title: "Start Walk", systemImage: "play.fill")
                 }
                 .quickActionButtonStyle()

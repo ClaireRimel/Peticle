@@ -47,17 +47,6 @@ struct DogWalkShortcutsProvider: AppShortcutsProvider {
             systemImageName: "stop.circle.fill"
         )
 
-        AppShortcut(
-            intent: StopAndRateWalkIntent(),
-            phrases: [
-                "Stop and rate my walk in \(.applicationName)",
-                "Stop and update my walk in \(.applicationName)",
-                "End and rate my walk in \(.applicationName)",
-                "Finish my walk and rate it in \(.applicationName)"
-            ],
-            shortTitle: "Stop and rate",
-            systemImageName: "star.circle.fill"
-        )
         #endif
 
         AppShortcut(
