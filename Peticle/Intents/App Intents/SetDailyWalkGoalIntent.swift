@@ -13,14 +13,14 @@ import AppIntents
 struct SetDailyWalkGoalIntent: SetValueIntent {
     static var title: LocalizedStringResource = "Set Daily Walk Goal"
     static var description = IntentDescription(
-        "Set your daily walk goal. This becomes the default goal when you start a new walk."
+        "Set how long you want to walk your dog each day, as a duration in minutes. It becomes the default goal when you start a new dog walk."
     )
 
     /// A duration Measurement, like StartDogWalkIntent's goal: a native
     /// duration picker in Shortcuts, and "an hour" works with Siri.
     @Parameter(
         title: "Goal",
-        description: "Your daily walk goal",
+        description: "How long you want to walk your dog each day, e.g. 45 minutes or an hour",
         defaultUnit: .minutes,
         supportsNegativeNumbers: false
     )

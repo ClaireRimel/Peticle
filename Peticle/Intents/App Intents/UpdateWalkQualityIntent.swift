@@ -11,7 +11,7 @@ import AppIntents
 struct UpdateWalkQualityIntent: AppIntent {
     static var title: LocalizedStringResource = LocalizedStringResource("Update Walk Quality")
     static var description = IntentDescription(
-        "Rate, update or change how an existing walk went (its quality), for today's or yesterday's walk. Doesn't create a walk."
+        "Rate how a recorded dog walk went: bad, ok, good or wonderful. Only changes the walk's quality rating, not its text, duration or date. Doesn't create a walk."
     )
 
     @Parameter(title: "Walk", description: "The recorded walk to rate. Leave empty to pick it by day.")
@@ -27,6 +27,10 @@ struct UpdateWalkQualityIntent: AppIntent {
     var walkQuality: WalkQuality?
 
     init() {}
+
+    init(walk: DogWalkEntryEntity) {
+        self.dogWalkEntryEntity = walk
+    }
 
     @MainActor
     func perform() async throws -> some ProvidesDialog {
