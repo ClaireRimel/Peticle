@@ -79,6 +79,12 @@ struct DogWalkEntryView: View {
                         .padding(PeticleTheme.Spacing.lg)
                     }
 
+                    GlassSection("Note") {
+                        TextField("What happened on the walk?", text: noteText, axis: .vertical)
+                            .lineLimit(1...5)
+                            .padding(PeticleTheme.Spacing.lg)
+                    }
+
                     #if os(iOS)
                     // SiriTipView: Shows the Siri phrase for updating walk quality
                     SiriTipView(intent: UpdateWalkQualityIntent(), isVisible: $displayQualitySiriTip)
@@ -111,6 +117,14 @@ struct DogWalkEntryView: View {
             }
         }
         .presentationDetents([.medium, .large])
+    }
+
+    /// An empty field stores no note.
+    private var noteText: Binding<String> {
+        Binding(
+            get: { dogWalkEntry.note ?? "" },
+            set: { dogWalkEntry.note = $0.isEmpty ? nil : $0 }
+        )
     }
 
     @MainActor

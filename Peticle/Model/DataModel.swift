@@ -97,6 +97,8 @@ class DataModelHelper {
 
         entry.walkQuality = entryWalk.walkQuality
         entry.durationInMinutes = entryWalk.durationInMinutes
+        // Siri's quality update builds a fresh walk with no note: keep the old one.
+        if let note = entryWalk.note { entry.note = note }
 
         try modelContext.save()
 

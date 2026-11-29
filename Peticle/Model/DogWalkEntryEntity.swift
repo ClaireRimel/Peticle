@@ -34,12 +34,16 @@ struct DogWalkEntryEntity: IndexedEntity, Identifiable, TimelineEntry {
 
     @Property(
         identifier: "Duration",
-        title: LocalizedStringResource("Duration in Minutes")
+        title: LocalizedStringResource("Duration in Minutes"),
+        description: "How long the walk lasted, in minutes"
     )
     var durationInMinutes: Int
 
     @Property(title: "Walk Quality", description: "How the walk went: bad, ok, good or wonderful")
     var walkQuality: WalkQuality?
+
+    @Property(title: "Note", description: "What happened on the walk, in the person's words, e.g. Alfie met a new friend")
+    var note: String?
 
     // MARK: - Computed Properties for Spotlight
 
@@ -55,6 +59,7 @@ struct DogWalkEntryEntity: IndexedEntity, Identifiable, TimelineEntry {
         date = entry.entryDate
         durationInMinutes = entry.durationInMinutes
         walkQuality = entry.walkQuality
+        note = entry.note
     }
 }
 
