@@ -13,18 +13,6 @@
               "Record a walk in ${applicationName}"
             ]
           }
-        },
-        "fr" : {
-          "stringSet" : {
-            "state" : "needs_review",
-            "values" : [
-              "Ajouter une activité dans ${applicationName}",
-              "Enregistrer une promenade dans ${applicationName}",
-              "Ajouter une entrée de promenade dans ${applicationName}",
-              "Enregistrer l'activité de promenade dans ${applicationName}",
-              "Ajouter un enregistrement de promenade dans ${applicationName}"
-            ]
-          }
         }
       }
     },
@@ -45,18 +33,6 @@
               "Show me my latest walk in ${applicationName}"
             ]
           }
-        },
-        "fr" : {
-          "stringSet" : {
-            "state" : "new",
-            "values" : [
-              "Gérer les dernières promenades dans ${applicationName}",
-              "Gérer les promenades récentes dans ${applicationName}",
-              "Gérer les entrées de promenade dans ${applicationName}",
-              "Gérer l'historique des promenades dans ${applicationName}",
-              "Montre-moi ma dernière promenade dans ${applicationName}"
-            ]
-          }
         }
       }
     },
@@ -75,27 +51,7 @@
               "View my dogs in ${applicationName}",
               "Show a dog in ${applicationName}",
               "Show my ${breed} in ${applicationName}",
-              "Show a ${breed} in ${applicationName}",
-              "Show ${dog} in ${applicationName}"
-            ]
-          }
-        },
-        "fr" : {
-          "stringSet" : {
-            "state" : "needs_review",
-            "values" : [
-              "Montrer mes chiens dans ${applicationName}",
-              "Afficher les informations du chien dans ${applicationName}",
-              "Afficher mes chiens dans ${applicationName}",
-              "Lister mes chiens dans ${applicationName}",
-              "Afficher les détails du chien dans ${applicationName}",
-              "Voir mes chiens dans ${applicationName}",
-              "Montrer ${dog} dans ${applicationName}",
-              "Afficher ${dog} dans ${applicationName}",
-              "Montrer des informations sur ${dog} dans ${applicationName}",
-              "Montre un chien dans ${applicationName}",
-              "Montre mes ${breed} dans ${applicationName}",
-              "Montre un ${breed} dans ${applicationName}"
+              "Show a ${breed} in ${applicationName}"
             ]
           }
         }
@@ -114,19 +70,6 @@
               "Start tracking my walk in ${applicationName}",
               "Start a dog walk in ${applicationName}",
               "Begin a walk session in ${applicationName}"
-            ]
-          }
-        },
-        "fr" : {
-          "stringSet" : {
-            "state" : "new",
-            "values" : [
-              "Commencer une promenade dans ${applicationName}",
-              "Commencer une activité dans ${applicationName}",
-              "Démarrer la marche dans ${applicationName}",
-              "Commencer le suivi de ma promenade dans ${applicationName}",
-              "Commencer une promenade de chien dans ${applicationName}",
-              "Démarrer une session de promenade dans ${applicationName}"
             ]
           }
         }
@@ -148,47 +91,6 @@
               "Stop tracking walk in ${applicationName}"
             ]
           }
-        },
-        "fr" : {
-          "stringSet" : {
-            "state" : "new",
-            "values" : [
-              "Arrêter une promenade dans ${applicationName}",
-              "Arrêter l'activité ${applicationName}",
-              "Terminer la promenade dans ${applicationName}",
-              "Finir la promenade dans ${applicationName}",
-              "Arrêter de marcher dans ${applicationName}",
-              "Terminer la session de promenade dans ${applicationName}",
-              "Arrêter le suivi de la promenade dans ${applicationName}"
-            ]
-          }
-        }
-      }
-    },
-    "Stop and rate my walk in ${applicationName}" : {
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringSet" : {
-            "state" : "new",
-            "values" : [
-              "Stop and rate my walk in ${applicationName}",
-              "Stop and update my walk in ${applicationName}",
-              "End and rate my walk in ${applicationName}",
-              "Finish my walk and rate it in ${applicationName}"
-            ]
-          }
-        },
-        "fr" : {
-          "stringSet" : {
-            "state" : "new",
-            "values" : [
-              "Arrêter et noter ma promenade dans ${applicationName}",
-              "Arrêter et mettre à jour ma promenade dans ${applicationName}",
-              "Terminer et noter ma promenade dans ${applicationName}",
-              "Finir ma promenade et la noter dans ${applicationName}"
-            ]
-          }
         }
       }
     },
@@ -204,16 +106,6 @@
               "Update walk rating in ${applicationName}",
               "Change walk quality in ${applicationName}",
               "Rate walk quality in ${applicationName}"
-            ]
-          }
-        },
-        "fr" : {
-          "stringSet" : {
-            "state" : "new",
-            "values" : [
-              "Mettre à jour la qualité de la promenade dans ${applicationName}",
-              "Noter ma promenade dans ${applicationName}",
-              "Changer la qualité de la promenade dans ${applicationName}"
             ]
           }
         }

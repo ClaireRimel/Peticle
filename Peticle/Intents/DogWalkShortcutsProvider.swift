@@ -100,7 +100,7 @@ struct DogWalkShortcutsProvider: AppShortcutsProvider {
                 "Show a dog in \(.applicationName)",
                 "Show my \(\.$breed) in \(.applicationName)",
                 "Show a \(\.$breed) in \(.applicationName)",
-                "Show \(\.$dog) in \(.applicationName)"
+//                "Show \(\.$dog) in \(.applicationName)"
             ],
             shortTitle: "Show Dogs",
             systemImageName: "dog.fill"

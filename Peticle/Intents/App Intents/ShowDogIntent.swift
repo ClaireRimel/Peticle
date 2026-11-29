@@ -15,55 +15,57 @@ struct ShowDogIntent: AppIntent {
     static var description = IntentDescription("Display one of your dogs, optionally of one breed. Without a dog, asks which one.")
 
     @Parameter(title: "Dog", description: "The dog to show information for")
-    var dog: DogEntity?
+    var dog: DogEntity
 
-    /// An AppEnum, so it can be said in a phrase ("Show my labradors").
+    // An AppEnum, so it can be said in a phrase ("Show my labradors").
     @Parameter(title: "Breed", description: "Only show dogs of this breed")
-    var breed: Breed?
+    var breed: Breed
 
     init() {}
 
-    init(dog: DogEntity) {
-        self.dog = dog
-    }
+//    init(dog: DogEntity) {
+//        self.dog = dog
+//    }
 
     @MainActor
     func perform() async throws -> some ProvidesDialog & ShowsSnippetView {
         // "Show Alfie": the phrase fills the dog. "Show a dog" or "Show my
         // labradors" with several matches: Siri asks which one with
         // requestDisambiguation, listing the dogs with their photo.
-        if dog == nil {
-            let allDogs = try await DogEntity.defaultQuery.allEntities()
-            let dogs = allDogs.filter { breed == nil || $0.breed == breed }
-            switch dogs.count {
-            case 0 where allDogs.isEmpty:
-                return .result(
-                    dialog: "You don't have any dogs registered yet. Are you a cat lover?",
-                    view: ShowCatView()
-                )
-            case 0:
-                throw IntentError.message(String(localized: "You don't have any \(breed?.localizedName ?? "") yet."))
-            case 1:
-                dog = dogs.first
-            default:
-                dog = try await $dog.requestDisambiguation(
-                    among: dogs,
-                    dialog: "Which dog would you like to see?"
-                )
-            }
-        }
+//        if dog == nil {
+//            let allDogs = try await DogEntity.defaultQuery.allEntities()
+//            let dogs = allDogs.filter { breed == nil || $0.breed == breed }
+//            switch dogs.count {
+//            case 0 where allDogs.isEmpty:
+//                return .result(
+//                    dialog: "You don't have any dogs registered yet. Are you a cat lover?",
+//                    view: ShowCatView()
+//                )
+//            case 0:
+//                throw IntentError.message(String(localized: "You don't have any \(breed?.localizedName ?? "") yet."))
+//            case 1:
+//                dog = dogs.first
+//            default:
+//                dog = try await $dog.requestValue()
+//                dog = try await $dog.requestDisambiguation(
+//                    among: dogs,
+//                    dialog: "Which dog would you like to see?"
+//                )
+//            }
+//        }
 
-        guard let selectedDog = dog else { throw IntentError.noEntity }
-        // Siri says the name and the description; the view is just the photo.
-        let dialog: IntentDialog = if let text = selectedDog.dogDescription {
-            "Here is \(selectedDog.name). \(text)"
-        } else {
-            "Here is \(selectedDog.name)"
-        }
+//        guard let selectedDog = dog else { throw IntentError.noEntity }
+//        // Siri says the name and the description; the view is just the photo.
+//        let dialog: IntentDialog = if let text = selectedDog.dogDescription {
+//            "Here is \(selectedDog.name). \(text)"
+//        } else {
+//            "Here is \(selectedDog.name)"
+//        }
+        let dialog: IntentDialog = "Here is \(dog.name)"
 
         return .result(
             dialog: dialog,
-            view: DogPhotoView(name: selectedDog.name, imageData: selectedDog.imageData)
+            view: DogPhotoView(name: dog.name, imageData: dog.imageData)
                 .padding()
         )
     }
