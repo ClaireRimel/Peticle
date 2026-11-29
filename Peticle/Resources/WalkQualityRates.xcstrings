@@ -9,12 +9,6 @@
             "state" : "translated",
             "value" : "Bad"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mauvais"
-          }
         }
       }
     },
@@ -25,12 +19,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Good"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bon"
           }
         }
       }
@@ -43,12 +31,6 @@
             "state" : "translated",
             "value" : "OK"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ok"
-          }
         }
       }
     },
@@ -60,19 +42,9 @@
             "state" : "translated",
             "value" : "Wonderful"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trop cool"
-          }
         }
       }
     }
   },
   "version" : "1.0"
 }
-
-
-
-

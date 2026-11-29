@@ -36,10 +36,16 @@
     "%lld walks today, well done!" : {
 
     },
+    "+ %lld more" : {
+
+    },
     "+%lld" : {
 
     },
     "+%lld min" : {
+
+    },
+    "A free text about the dog: character, habits, what it loves" : {
 
     },
     "Add" : {
@@ -49,12 +55,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter"
           }
         }
       }
@@ -75,12 +75,6 @@
             "state" : "translated",
             "value" : "Add Activity"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter une activité"
-          }
         }
       }
     },
@@ -93,6 +87,12 @@
     "Add or replace the description of one of your dogs." : {
 
     },
+    "Add something that happened on a recorded walk to that walk's note. Doesn't change the walk's duration or quality." : {
+
+    },
+    "Add Walk Note" : {
+
+    },
     "Added a new walk of %lld minute%@." : {
       "localizations" : {
         "en" : {
@@ -100,14 +100,14 @@
             "state" : "new",
             "value" : "Added a new walk of %1$lld minute%2$@."
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouté une nouvelle promenade de %1$lld minute%2$@."
-          }
         }
       }
+    },
+    "Added on" : {
+
+    },
+    "Added to the walk's note." : {
+
     },
     "Adjust Walk Duration" : {
 
@@ -127,12 +127,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annuler"
           }
         }
       }
@@ -238,12 +232,6 @@
             "state" : "translated",
             "value" : "Done"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terminé"
-          }
         }
       }
     },
@@ -273,25 +261,25 @@
             "state" : "translated",
             "value" : "Edit dog walk Entry"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modifier l'entrée de promenade"
-          }
         }
       }
     },
     "Edit the duration of an existing dog walk entry." : {
 
     },
-    "Edit the duration then the quality of an existing dog walk entry." : {
-
-    },
     "Edit Walk Duration" : {
 
     },
-    "Edit walk duration then the quality" : {
+    "End of the period to search. Leave empty for now." : {
+
+    },
+    "Filter" : {
+
+    },
+    "Find recorded walks by duration, quality and period. Returns the matching walks, most recent first." : {
+
+    },
+    "Find Walks" : {
 
     },
     "First walk of the day done ✓" : {
@@ -307,6 +295,9 @@
 
     },
     "Frenchie" : {
+
+    },
+    "From" : {
 
     },
     "Get a personalized walking recommendation based on multi-day analysis of your walking history, patterns, and quality trends." : {
@@ -367,16 +358,6 @@
     "Here is %@." : {
 
     },
-    "Here is %@. %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Here is %1$@. %2$@"
-          }
-        }
-      }
-    },
     "Here is your walk." : {
 
     },
@@ -386,10 +367,22 @@
     "Hi %@" : {
 
     },
-    "How long would you like to walk?" : {
+    "How long ago the walk happened, e.g. 2 hours ago" : {
+
+    },
+    "How long the walk lasted, in minutes" : {
+
+    },
+    "How long the walk should last. Leave empty to use the daily walk goal." : {
+
+    },
+    "How long you want to walk your dog each day, e.g. 45 minutes or an hour" : {
 
     },
     "How many walks have you done today?" : {
+
+    },
+    "How the walk went: bad, ok, good or wonderful" : {
 
     },
     "How will you rate the walk quality?" : {
@@ -399,14 +392,14 @@
             "state" : "translated",
             "value" : "How will you rate the walk quality?"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comment évaluez-vous la qualité de la promenade ?"
-          }
         }
       }
+    },
+    "I found %lld walks." : {
+
+    },
+    "I found 1 walk." : {
+
     },
     "I'm not a bug, I'm a feature ✨" : {
 
@@ -426,12 +419,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep track of your walks with your dog \nAdd a new entry to get started"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suivez vos promenades avec votre chien \nAjoutez une nouvelle entrée pour commencer"
           }
         }
       }
@@ -466,18 +453,14 @@
     "min" : {
 
     },
+    "Minimum duration" : {
+
+    },
     "Minutes to add" : {
 
     },
     "Name" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nom"
-          }
-        }
-      }
+
     },
     "New Dog Walk Entry" : {
       "comment" : "Navigation title when creating a new dog walk entry",
@@ -487,28 +470,17 @@
             "state" : "translated",
             "value" : "New Dog Walk Entry"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouvelle entrée de promenade"
-          }
         }
       }
     },
     "New Walk Quality" : {
       "comment" : "Parameter title for walk quality rating",
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "New Walk Quality"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouvelle qualité de promenade"
           }
         }
       }
@@ -516,10 +488,10 @@
     "No dog named %@" : {
 
     },
-    "No last entry found" : {
+    "No results" : {
 
     },
-    "No results" : {
+    "No walk matches." : {
 
     },
     "No walk on %@" : {
@@ -547,6 +519,9 @@
         }
       }
     },
+    "Note" : {
+
+    },
     "Notes" : {
 
     },
@@ -554,6 +529,12 @@
 
     },
     "Only show dogs of this breed" : {
+
+    },
+    "Only walks at least this long, in minutes" : {
+
+    },
+    "Only walks rated this way: bad, ok, good or wonderful" : {
 
     },
     "Open Secret View" : {
@@ -568,10 +549,16 @@
     "quality" : {
 
     },
+    "Quality" : {
+
+    },
     "Quality: %@" : {
 
     },
     "Rate ${walks} as ${walkQuality}" : {
+
+    },
+    "Rate how a recorded dog walk went: bad, ok, good or wonderful. Only changes the walk's quality rating, not its text, duration or date. Doesn't create a walk." : {
 
     },
     "Rate Several Walks" : {
@@ -585,12 +572,6 @@
             "state" : "translated",
             "value" : "Rate the interaction"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Évalue l’interaction"
-          }
         }
       }
     },
@@ -598,9 +579,6 @@
 
     },
     "Rate Walk" : {
-
-    },
-    "Rate, update or change how an existing walk went (its quality), for today's or yesterday's walk. Doesn't create a walk." : {
 
     },
     "Rated %lld walk%@ as %@." : {
@@ -634,10 +612,10 @@
     "Results for “%@”" : {
 
     },
-    "Return the last activity" : {
+    "Return the most recent walk as a value, for Shortcuts. To show it, use Show the last activity." : {
 
     },
-    "Return the number of walks completed today" : {
+    "Return the number of walks completed today, as a number for Shortcuts. To know if the daily goal is reached, use Check Daily Walk Goal." : {
 
     },
     "Save" : {
@@ -676,16 +654,13 @@
     "Set Dog Description" : {
 
     },
+    "Set how long you want to walk your dog each day, as a duration in minutes. It becomes the default goal when you start a new dog walk." : {
+
+    },
     "Set the breed of one of your dogs." : {
 
     },
     "Set the description of ${dog} to ${text}" : {
-
-    },
-    "Set your daily walk goal. This becomes the default goal when you start a new walk." : {
-
-    },
-    "Set your goal, and a notification will pop up when it's time to go back" : {
 
     },
     "Should I walk my dog today based on our history?" : {
@@ -724,12 +699,6 @@
     "Start a dog walk activity" : {
 
     },
-    "Start a dog walk with the daily goal" : {
-
-    },
-    "Start a walk using your daily walk goal" : {
-
-    },
     "Start an activity" : {
       "localizations" : {
         "en" : {
@@ -737,34 +706,25 @@
             "state" : "translated",
             "value" : "Start an activity"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Commencer une activité"
-          }
         }
       }
     },
+    "Start of the period to search, e.g. the first day of last week" : {
+
+    },
+    "Start tracking a dog walk with a goal. A notification pops up when it's time to go back. Without a goal, uses the daily walk goal." : {
+
+    },
     "Start walking" : {
-
-    },
-    "Stop and rate" : {
-
-    },
-    "Stop and rate the current dog walk" : {
 
     },
     "Stop the current dog walk activity" : {
 
     },
-    "Stop the current walk and save the progress" : {
-
-    },
-    "Stop the current walk, save it, then rate how it went" : {
-
-    },
     "Stop the walk" : {
+
+    },
+    "Stop the walk in progress and save it. To rate how it went, use Update Walk Quality afterwards." : {
 
     },
     "Stop walk" : {
@@ -773,12 +733,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop walk"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrêter la promenade"
           }
         }
       }
@@ -810,6 +764,12 @@
     "The dog walk entry to edit" : {
 
     },
+    "The dog's breed" : {
+
+    },
+    "The dog's name, e.g. Alfie" : {
+
+    },
     "The duration has been updated to %lld minutes" : {
 
     },
@@ -822,7 +782,13 @@
     "The quality rating for how the walk went" : {
 
     },
-    "The specific walk entry to update" : {
+    "The quality to give to every selected walk" : {
+
+    },
+    "The recorded walk to add the note to. Leave empty for the most recent walk." : {
+
+    },
+    "The recorded walk to rate. Leave empty to pick it by day." : {
 
     },
     "The specific walk to update" : {
@@ -832,6 +798,9 @@
 
     },
     "The walk entries to delete" : {
+
+    },
+    "The walks to rate, all with the same quality" : {
 
     },
     "There's no walk on %@ 😱😱😱" : {
@@ -847,22 +816,16 @@
             "state" : "translated",
             "value" : "time in minutes"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "temps en minutes"
-          }
         }
       }
+    },
+    "To" : {
+
     },
     "Try another date." : {
 
     },
     "Unable to analyze your walking history. Please try again later." : {
-
-    },
-    "Update the walk quality of the last activity" : {
 
     },
     "Update Walk Quality" : {
@@ -872,17 +835,8 @@
             "state" : "translated",
             "value" : "Update Walk Quality"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mettre à jour la qualité de la promenade"
-          }
         }
       }
-    },
-    "Update walk quality for last activity" : {
-
     },
     "Waiting for the morning walk." : {
 
@@ -899,7 +853,7 @@
     "Walk date" : {
 
     },
-    "Walk duration and quality updated successfully" : {
+    "Walk Filter" : {
 
     },
     "Walk in progress" : {
@@ -913,27 +867,16 @@
             "state" : "translated",
             "value" : "Walk Quality"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qualité de la promenade"
-          }
         }
       }
     },
     "Walk quality updated successfully" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Walk quality updated successfully"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qualité de la promenade mise à jour avec succès"
           }
         }
       }
@@ -954,16 +897,31 @@
     "Walks" : {
 
     },
+    "What happened on the walk, e.g. Alfie met a new friend" : {
+
+    },
+    "What happened on the walk, in the person's words, e.g. Alfie met a new friend" : {
+
+    },
+    "What happened on the walk?" : {
+
+    },
+    "What to look for: minimum duration, quality and period" : {
+
+    },
     "What would you like to say about this dog?" : {
 
     },
     "WHAT?! No Walk Yet!!!" : {
 
     },
-    "Which breed is %@?" : {
+    "When the dog was added to the app" : {
 
     },
-    "Which dog would you like to see?" : {
+    "When the walk started" : {
+
+    },
+    "Which breed is %@?" : {
 
     },
     "Which dog's note should I delete?" : {
@@ -978,12 +936,6 @@
     "Wonderful" : {
 
     },
-    "You don't have any %@ yet." : {
-
-    },
-    "You don't have any dogs registered yet. Are you a cat lover?" : {
-
-    },
     "You found me!" : {
 
     },
@@ -991,9 +943,6 @@
 
     },
     "Your activity was registered" : {
-
-    },
-    "Your daily walk goal" : {
 
     },
     "Your daily walk goal has been set to %lld minute%@." : {
@@ -1005,9 +954,6 @@
           }
         }
       }
-    },
-    "Your walk was registered" : {
-
     }
   },
   "version" : "1.0"
