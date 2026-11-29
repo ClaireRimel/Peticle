@@ -65,7 +65,7 @@ struct FindWalksIntent: AppIntent {
     init() {}
 
     @MainActor
-    func perform() async throws -> some ReturnsValue<[DogWalkEntryEntity]> & ProvidesDialog {
+    func perform() async throws -> some ReturnsValue<[DogWalkEntryEntity]> & ProvidesDialog & ShowsSnippetView {
         let walks = try await DataModelHelper.allDogWalkEntries()
             .filter { self.filter.matches($0) }
             .sorted { $0.entryDate > $1.entryDate }
@@ -76,7 +76,30 @@ struct FindWalksIntent: AppIntent {
         case 1: "I found 1 walk."
         default: "I found \(walks.count) walks."
         }
-        return .result(value: walks, dialog: dialog)
+        // One snippet with every walk: Siri doesn't pick which cards to show.
+        return .result(value: walks, dialog: dialog, view: WalkListSnippetView(walks: walks))
+    }
+}
+
+/// All the walks found, most recent first. Siri snippets have a height
+/// limit, so long lists stop after a few walks and say how many are left.
+private struct WalkListSnippetView: View {
+    let walks: [DogWalkEntryEntity]
+
+    private let maxShown = 4
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(walks.prefix(maxShown)) { walk in
+                WalkCardView(walk: walk)
+            }
+            if walks.count > maxShown {
+                Text("+ \(walks.count - maxShown) more")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .padding([.horizontal, .bottom])
+            }
+        }
     }
 }
 
@@ -116,6 +139,12 @@ private struct WalkCardView: View {
                 Text(quality.label)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.peticleBrand)
+                if let note = walk.note, !note.isEmpty {
+                    Text(note)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
             }
 
             Spacer(minLength: 0)
