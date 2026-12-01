@@ -25,6 +25,9 @@ struct AddWalkNoteIntent: AppIntent {
     @Parameter(title: "Note", description: "What happened on the walk, e.g. Alfie met a new friend")
     var text: String
 
+    /// It returns the walk with its note: same protection as the note itself.
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+
     init() {}
 
     @MainActor

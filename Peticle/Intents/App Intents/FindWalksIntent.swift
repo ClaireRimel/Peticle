@@ -59,6 +59,9 @@ struct FindWalksIntent: AppIntent {
         "Find recorded walks by duration, quality and period. Returns the matching walks, most recent first."
     )
 
+    /// The walk cards show each walk's note: same protection as the note.
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+
     @Parameter(title: "Filter", description: "What to look for: minimum duration, quality and period")
     var filter: WalkFilter
 

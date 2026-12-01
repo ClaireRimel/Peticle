@@ -42,7 +42,13 @@ struct DogWalkEntryEntity: IndexedEntity, Identifiable, TimelineEntry {
     @Property(title: "Walk Quality", description: "How the walk went: bad, ok, good or wonderful")
     var walkQuality: WalkQuality?
 
-    @Property(title: "Note", description: "What happened on the walk, in the person's words, e.g. Alfie met a new friend")
+    /// Siri AI (iOS 27.3): a walk note is personal. Siri asks for Face ID
+    /// or the passcode before it reads or shows it.
+    @Property(
+        title: "Note",
+        description: "What happened on the walk, in the person's words, e.g. Alfie met a new friend",
+        authenticationPolicy: .requiresAuthentication
+    )
     var note: String?
 
     // MARK: - Computed Properties for Spotlight

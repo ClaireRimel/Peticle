@@ -49,7 +49,9 @@ struct DogEntity: IndexedEntity, Identifiable {
 
     let id: UUID
 
-    @Property(title: "Added on", description: "When the dog was added to the app", indexingKey: \.addedDate)
+    /// Siri AI (iOS 27.3): app bookkeeping. `.internal` keeps it inside the
+    /// app: never seen by Siri nor Spotlight.
+    @Property(title: "Added on", description: "When the dog was added to the app", visibility: .internal)
     var addedDate: Date
 
     @Property(title: "Name", description: "The dog's name, e.g. Alfie")
