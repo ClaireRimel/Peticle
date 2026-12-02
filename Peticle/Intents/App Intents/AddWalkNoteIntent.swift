@@ -32,6 +32,7 @@ struct AddWalkNoteIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some ReturnsValue<DogWalkEntryEntity> & ProvidesDialog {
+        print("🛠️ Siri tool: add walk note, walk: \(walk?.id.uuidString ?? "most recent"), text: \(text)")
         walkNoteLog.info("Add walk note: \(text, privacy: .public), walk: \(walk?.id.uuidString ?? "most recent", privacy: .public)")
         let updated = try DataModelHelper.appendNote(text, toWalk: walk?.id)
         return .result(value: updated, dialog: "Added to the walk's note.")

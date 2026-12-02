@@ -29,6 +29,7 @@ struct StartDogWalkIntent: LiveActivityIntent {
     init() {}
 
     func perform() async -> some IntentResult {
+        print("🛠️ Siri tool: start walk, goal: \(goal.map { "\($0)" } ?? "daily goal")")
         let minutes = if let goal {
             Int((Double(goal.components.seconds) / 60).rounded())
         } else {
@@ -43,24 +44,27 @@ struct StartDogWalkIntent: LiveActivityIntent {
 @AppIntent(.tool)
 struct StopDogWalkIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Stop the current dog walk activity"
-    static var description = IntentDescription("Stop the walk in progress and save it. To rate how it went, use Update Walk Quality afterwards.")
+    static var description = IntentDescription("Stop the walk in progress and save it. Returns the saved walk, so it can be rated with Update Walk Quality or get a note with Add Walk Note right after.")
 
-    func perform() async -> some ProvidesDialog {
+    /// Returns the saved walk: Siri chains the next tools on it
+    /// ("…it was wonderful, he met a new friend") instead of guessing which walk.
+    func perform() async -> some ReturnsValue<DogWalkEntryEntity?> & ProvidesDialog {
+        print("🛠️ Siri tool: stop walk")
         do {
-            try await StopwatchViewModel.shared.saveEntryAndStopActivity()
-            return .result(dialog: "Your activity was registered")
+            let walk = try await StopwatchViewModel.shared.saveEntryAndStopActivity()
+            return .result(value: walk?.entity, dialog: "Your activity was registered")
 
         } catch {
             if let intentError = error as? IntentError {
                 switch intentError {
                 case .message(let message):
-                    return .result(dialog: "Something bad happened: \(message)")
+                    return .result(value: nil, dialog: "Something bad happened: \(message)")
                 case .noEntity:
-                    return .result(dialog: "Something bad happened: Entity No Found")
+                    return .result(value: nil, dialog: "Something bad happened: Entity No Found")
                 }
 
             } else {
-                return .result(dialog: "Something bad happened: \(error.localizedDescription)")
+                return .result(value: nil, dialog: "Something bad happened: \(error.localizedDescription)")
             }
 
         }

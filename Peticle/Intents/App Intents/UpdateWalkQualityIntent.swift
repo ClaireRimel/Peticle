@@ -34,6 +34,7 @@ struct UpdateWalkQualityIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some ProvidesDialog {
+        print("🛠️ Siri tool: update walk quality, walk: \(dogWalkEntryEntity?.id.uuidString ?? "none"), day: \(day.map { "\($0)" } ?? "none"), quality: \(walkQuality.map { "\($0)" } ?? "none")")
         if let day {
             let dateText = day.formatted(date: .abbreviated, time: .omitted)
             let allWalks = try await DataModelHelper.walks(on: day)

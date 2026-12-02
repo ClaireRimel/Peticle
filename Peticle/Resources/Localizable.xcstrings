@@ -724,7 +724,7 @@
     "Stop the walk" : {
 
     },
-    "Stop the walk in progress and save it. To rate how it went, use Update Walk Quality afterwards." : {
+    "Stop the walk in progress and save it. Returns the saved walk, so it can be rated with Update Walk Quality or get a note with Add Walk Note right after." : {
 
     },
     "Stop walk" : {
