@@ -954,6 +954,16 @@
           }
         }
       }
+    },
+    "Your last walk started at %@: %lld minutes, rated %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your last walk started at %1$@: %2$lld minutes, rated %3$@."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

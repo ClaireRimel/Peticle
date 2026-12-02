@@ -23,7 +23,7 @@ struct SeeLatestActivityIntent: AppIntent {
     }
 
     @MainActor
-    func perform() async throws -> some ReturnsValue<DogWalkEntryEntity> & ShowsSnippetView {
+    func perform() async throws -> some ReturnsValue<DogWalkEntryEntity> & ProvidesDialog & ShowsSnippetView {
         let entry = if let day {
             try await DataModelHelper.lastWalk(on: day)
         } else {
@@ -36,8 +36,12 @@ struct SeeLatestActivityIntent: AppIntent {
             throw IntentError.noEntity
         }
 
+        // Without a dialog, Siri AI wrote its own answer from the whole
+        // returned walk, note included. The dialog says only what we choose.
+        let time = lastEntry.entryDate.formatted(date: .omitted, time: .shortened)
         return .result(
             value: lastEntry.entity,
+            dialog: "Your last walk started at \(time): \(lastEntry.durationInMinutes) minutes, rated \(lastEntry.walkQuality.localizedName()).",
             view: LatestActivitySnippetView(entry: lastEntry)
         )
     }
