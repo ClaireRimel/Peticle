@@ -58,7 +58,13 @@ struct DogEntity: IndexedEntity, Identifiable {
     var name: String
     @Property(title: "Breed", description: "The dog's breed")
     var breed: Breed?
-    @Property(title: "Description", description: "A free text about the dog: character, habits, what it loves")
+    /// Siri AI (iOS 27.3): the photo, name and breed show on a locked
+    /// iPhone; the description is personal, so Siri asks for Face ID first.
+    @Property(
+        title: "Description",
+        description: "A free text about the dog: character, habits, what it loves",
+        authenticationPolicy: .requiresAuthentication
+    )
     var dogDescription: String?
     var imageData: Data?
 

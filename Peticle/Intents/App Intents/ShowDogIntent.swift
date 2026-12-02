@@ -14,6 +14,10 @@ struct ShowDogIntent: AppIntent {
     static var title: LocalizedStringResource = "Show Dog Information"
     static var description = IntentDescription("Display one of your dogs, optionally of one breed. Without a dog, asks which one.")
 
+    /// Explicit: "Show Alfie" works on a locked iPhone. Only the dog's
+    /// description is protected (see DogEntity).
+    static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
+
     @Parameter(title: "Dog", description: "The dog to show information for")
     var dog: DogEntity
 
@@ -61,6 +65,7 @@ struct ShowDogIntent: AppIntent {
 //        } else {
 //            "Here is \(selectedDog.name)"
 //        }
+        print("🛠️ Show dog: \(dog.name)")
         let dialog: IntentDialog = "Here is \(dog.name)"
 
         return .result(

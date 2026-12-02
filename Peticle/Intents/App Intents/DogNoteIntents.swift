@@ -22,6 +22,10 @@ import UIKit
 struct DogNoteEntity {
     static let defaultQuery = DogNoteQuery()
 
+    /// The note is the dog's description. Schema properties take no
+    /// per-property policy, so the whole note is protected (iOS 27.3).
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+
     let id: UUID
     var name: AttributedString
     var content: AttributedString?
@@ -44,7 +48,9 @@ struct DogNoteEntity {
         content = dog.dogDescription.map { AttributedString($0) }
         attachments = dog.imageData.map { [IntentFile(data: $0, filename: "\(dog.name).jpg", type: .jpeg)] } ?? []
         isPinned = false
-        creationDate = dog.addedDate
+        // Not dog.addedDate: DogEntity keeps that date `.internal`, and
+        // Siri read it here instead ("Alfie was added on…").
+        creationDate = nil
         modificationDate = nil
         folder = .dogs
     }
